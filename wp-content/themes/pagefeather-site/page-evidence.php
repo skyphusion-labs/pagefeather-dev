@@ -17,7 +17,7 @@ $gh = 'https://github.com/skyphusion-labs/pagefeather/blob/main';
 	<section class="reveal">
 		<blockquote class="quote">
 			Conformance comes before performance. The upstream WordPress, WooCommerce, and Gutenberg test suites decide what works means.
-			<cite><a href="<?php echo esc_url($gh . '/docs/conformance.md'); ?>">docs/conformance.md</a></cite>
+			<cite><a href="<?php echo esc_url($gh . '/docs/engineering/conformance.md'); ?>">docs/engineering/conformance.md</a></cite>
 		</blockquote>
 		<div class="prose" style="margin-top:1.5rem;">
 			<p>The ledger is <a href="<?php echo esc_url($gh . '/docs/results.md'); ?>">docs/results.md</a>. Each row is one deploy and one test run. A failed deploy stays in the table. A later row may correct an earlier row. The earlier row stays.</p>
@@ -36,12 +36,20 @@ $gh = 'https://github.com/skyphusion-labs/pagefeather/blob/main';
 				</thead>
 				<tbody>
 					<tr>
+						<td><strong>Approach A on Azure: wp 19/22, wc 193/229, wc-api 214/214</strong>; WfP kind a 22/22, 192/229, 214/214; b-dosql 19/22, 171/229, 239/244</td>
+						<td>rc1212 · RC2 5c54b93d · 2026-12-13 · <a href="https://github.com/skyphusion-labs/pagefeather/blob/v0.5.0/docs/results.md#2232-rc2-conformance-on-azure-mysql-paid-window-w5-sprint-rc1212">docs/results.md</a></td>
+					</tr>
+					<tr>
+						<td><strong>31 statements a request on Azure, 62 on PlanetScale</strong>; same time per statement</td>
+						<td>2026-12-12 · <a href="https://github.com/skyphusion-labs/pagefeather/issues/2300#issuecomment-7650106841">#2300</a></td>
+					</tr>
+					<tr>
 						<td><strong>Cached guests about 26 to 30 req/s</strong>, p50 near 200&nbsp;ms</td>
-						<td><a href="<?php echo esc_url($gh . '/docs/load-152.md'); ?>">docs/load-152.md</a> · 2026-11-08</td>
+						<td><a href="<?php echo esc_url($gh . '/docs/research/load-152.md'); ?>">docs/research/load-152.md</a> · 2026-11-08</td>
 					</tr>
 					<tr>
 						<td><strong>b-dosql about 5 uncached req/s</strong>; refuse near 100 clients</td>
-						<td><a href="<?php echo esc_url($gh . '/docs/perf-dosql.md'); ?>">docs/perf-dosql.md</a></td>
+						<td><a href="<?php echo esc_url($gh . '/docs/research/perf-dosql.md'); ?>">docs/research/perf-dosql.md</a></td>
 					</tr>
 					<tr>
 						<td><strong>43 resets / 49 lost writes</strong> per 1000 server requests</td>

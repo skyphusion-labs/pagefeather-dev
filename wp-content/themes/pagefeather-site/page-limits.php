@@ -27,7 +27,7 @@ get_header();
 			<article class="card">
 				<div class="card-meta"><span class="pill pill--rose">#1022</span></div>
 				<h3>Woo under load</h3>
-				<p>Light storefront only. Isolate resets and lost writes under load. A real store uses approach A on Hyperdrive.</p>
+				<p>Light storefront only. Isolate memory resets can lose a write under WooCommerce load (#1572); the site shows an error, never a false "saved". WooCommerce does not install on Workers Free (#2178). A real store uses MySQL through Hyperdrive.</p>
 			</article>
 			<article class="card">
 				<div class="card-meta"><span class="pill pill--amber">Bundle</span></div>
@@ -62,7 +62,9 @@ get_header();
 					<tr><td><strong>Cache purges</strong></td><td>5 a minute per Cloudflare account</td><td>#699</td></tr>
 					<tr><td><strong>Cache MISS</strong></td><td>Uncached guest product page can be slow far from the DB</td><td>#1277</td></tr>
 					<tr><td><strong>Query bound</strong></td><td>One MySQL query may take at most 30&nbsp;s by default</td><td>#1359</td></tr>
-					<tr><td><strong>Coverage</strong></td><td>One region and one provider measured (Azure westus2)</td><td>#1081</td></tr>
+					<tr><td><strong>PlanetScale</strong></td><td>Supported but slower: no triggers, so a page runs about twice the queries (62 against 31 on Azure)</td><td>#2083</td></tr>
+					<tr><td><strong>Kind a import</strong></td><td>WfP kind a <code class="inline-code">site update</code> with <code class="inline-code">IMPORT_*</code> goes live but ends with exit 1 and records no build inputs</td><td>#2511</td></tr>
+					<tr><td><strong>Coverage</strong></td><td>Azure (eastus, westus2) and PlanetScale (us-east) measured. <code class="inline-code">onboard aws</code> and <code class="inline-code">onboard gcp</code> have offline tests only. The container path (c1) was not run</td><td>#2489</td></tr>
 				</tbody>
 			</table>
 		</div>
@@ -82,7 +84,7 @@ get_header();
 			<article class="card">
 				<div class="card-meta"><span class="pill pill--teal">$5/mo</span></div>
 				<h3>Workers Paid</h3>
-				<p>$5 a month for Workers. Approach A also needs your MySQL bill. A <code class="inline-code">MYSQL=vultr</code> box is $10 a month.</p>
+				<p>$5 a month for Workers. The MySQL option also needs your MySQL bill. Azure B1ms is about $14.71 a month, B2s about $53.32; one server can hold many sites. PlanetScale PS-10 is about $39 on the Cloudflare bill.</p>
 			</article>
 			<article class="card">
 				<div class="card-meta"><span class="pill pill--amber">$30/mo</span></div>
