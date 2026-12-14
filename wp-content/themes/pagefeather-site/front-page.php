@@ -13,14 +13,14 @@ $mark = get_template_directory_uri() . '/assets/img/mark.svg';
 		<p class="hero-eyebrow">Skyphusion Labs / open source</p>
 		<h1>WordPress on Cloudflare.<br><em>In your account.</em></h1>
 		<p class="hero-lede">Pagefeather runs WordPress and WooCommerce on Cloudflare Workers. You keep the tokens, the data, and the bill. There is no hosted funnel and no upsell.</p>
-		<p class="hero-lede"><strong>0.2.0 is out (pre-alpha, 2026-11-28).</strong> It is for outside testers on the MySQL path. Test with it. Do not run a real shop on it yet. <a href="https://github.com/skyphusion-labs/pagefeather/releases/tag/v0.2.0" rel="noopener noreferrer">Release notes</a>.</p>
+		<p class="hero-lede"><strong>0.5.0 is out (pre-alpha, 2026-12-14).</strong> Azure Database for MySQL is now the recommended MySQL host, and <code class="inline-code">npx pagefeather@0.5.0 worker add</code> makes one MySQL site with one command. Test with it. Do not run a real shop on it yet. <a href="https://github.com/skyphusion-labs/pagefeather/releases/tag/v0.5.0" rel="noopener noreferrer">Release notes</a>.</p>
 		<div class="hero-actions">
 			<a class="btn btn--primary" href="/get-started/">Get started <span class="btn-arrow" aria-hidden="true">→</span></a>
 			<a class="btn btn--ghost" href="/limits/">Read the limits</a>
 			<a class="btn btn--ghost" href="https://github.com/skyphusion-labs/pagefeather" rel="noopener noreferrer">GitHub</a>
 		</div>
 		<dl class="hero-stats">
-			<div class="stat"><dt>Release</dt><dd>0.2.0</dd></div>
+			<div class="stat"><dt>Release</dt><dd>0.5.0</dd></div>
 			<div class="stat"><dt>License</dt><dd>GPL-2.0</dd></div>
 			<div class="stat"><dt>Price</dt><dd>$0</dd></div>
 			<div class="stat"><dt>Hosted?</dt><dd>No</dd></div>
@@ -57,7 +57,7 @@ $mark = get_template_directory_uri() . '/assets/img/mark.svg';
 					<span class="pill pill--violet">Workers Paid</span>
 				</div>
 				<h3>MySQL through Hyperdrive</h3>
-				<p>PHP runs in a Worker. MySQL sits outside Cloudflare. Hyperdrive holds the pool. This is the path for a real WooCommerce store.</p>
+				<p>PHP runs in a Worker. MySQL sits outside Cloudflare. Hyperdrive holds the pool. This is the path for a real WooCommerce store. We recommend Azure Database for MySQL. PlanetScale is supported, but slower.</p>
 				<ul>
 					<li>Scales out across isolates</li>
 					<li>You also pay for the MySQL server</li>
@@ -82,12 +82,12 @@ $mark = get_template_directory_uri() . '/assets/img/mark.svg';
 			<article class="card">
 				<div class="card-meta"><span class="pill pill--green">Pass</span></div>
 				<h3>Approach A conformance</h3>
-				<p>WordPress wp suite 18 of 18. routes.py with 0 failures on <code class="inline-code">cf759hw</code>. WooCommerce <code class="inline-code">tests/woo.py</code> 12 of 12, three runs in a row.</p>
+				<p>On the 0.5.0 release candidate, Azure MySQL in eastus: WordPress 19 of 22, WooCommerce 193 of 229, and the WooCommerce REST API 214 of 214. Stock WordPress with the same versions: 22 of 22, 224 of 229, 211 of 214. Most WooCommerce failures are slow admin pages (#1078). One run per arm (rc1212, 2026-12-13).</p>
 			</article>
 			<article class="card">
 				<div class="card-meta"><span class="pill pill--teal">Pass</span></div>
-				<h3>Install from main</h3>
-				<p>b-dosql, Workers for Platforms, and approach A Pass from main (results.md, 2026-11-24).</p>
+				<h3>Workers for Platforms, kind a</h3>
+				<p>Same run: WordPress 22 of 22, WooCommerce 192 of 229, REST API 214 of 214. A stranger with only the docs installed a kind a site on Azure MySQL. The <code class="inline-code">site import</code> half is not measured (#2511).</p>
 			</article>
 		</div>
 		<p style="margin-top:1.25rem;"><a class="card-link" href="/evidence/">Open the evidence page <span aria-hidden="true">→</span></a></p>
@@ -101,9 +101,9 @@ $mark = get_template_directory_uri() . '/assets/img/mark.svg';
 		</div>
 		<div class="card-grid">
 			<article class="card">
-				<div class="card-meta"><span class="pill pill--rose">Tracked limit</span><span class="pill pill--amber">#1022</span></div>
+				<div class="card-meta"><span class="pill pill--rose">Tracked limit</span><span class="pill pill--amber">#1572</span></div>
 				<h3>WooCommerce on b-dosql</h3>
-				<p>A light storefront only. Under load the Durable Object isolate can reset and lose writes. Measured on <code class="inline-code">cf759a</code>: 43 resets and 49 lost writes per 1000 server requests. A real store uses approach A.</p>
+				<p>A light storefront only. Under WooCommerce load the Durable Object isolate can reset for memory and lose a write. The site then shows an error; it never says "saved" for a lost write. On the 0.5.0 candidate it passed 171 of 229 WooCommerce tests. A real store uses MySQL.</p>
 			</article>
 			<article class="card">
 				<div class="card-meta"><span class="pill pill--amber">#1169</span><span class="pill pill--violet">Cold start</span></div>
