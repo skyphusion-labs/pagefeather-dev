@@ -4,8 +4,10 @@
 > Open source. No hosted funnel. You keep the tokens, the data, and the bill.
 
 ## Product
-- Release: 0.2.0 (pre-alpha, 2026-11-28), for testers on approach A: https://github.com/skyphusion-labs/pagefeather/releases/tag/v0.2.0
-- MySQL start page: https://github.com/skyphusion-labs/pagefeather/blob/v0.2.0/docs/guide/start-here-mysql.md
+- Release: 0.5.0 (pre-alpha, 2026-12-14). Azure Database for MySQL is the recommended MySQL host: https://github.com/skyphusion-labs/pagefeather/releases/tag/v0.5.0
+- npm package: npx pagefeather@0.5.0 --help (published with npm provenance)
+- One MySQL site, one command (Workers Paid): https://github.com/skyphusion-labs/pagefeather/blob/v0.5.0/docs/guide/start-paid.md
+- MySQL start page (clone path): https://github.com/skyphusion-labs/pagefeather/blob/v0.5.0/docs/guide/start-here-mysql.md
 - Site: https://www.pagefeather.dev/
 - Engine source: https://github.com/skyphusion-labs/pagefeather
 - Marketing theme: https://github.com/skyphusion-labs/pagefeather-dev
@@ -20,12 +22,12 @@
 - Guide index: https://github.com/skyphusion-labs/pagefeather/tree/main/docs
 - Cost: https://github.com/skyphusion-labs/pagefeather/blob/main/docs/guide/cost.md
 - Limits: https://github.com/skyphusion-labs/pagefeather/blob/main/docs/guide/limits.md
-- Support matrix: https://github.com/skyphusion-labs/pagefeather/blob/main/docs/support-matrix.md
+- Support matrix: https://github.com/skyphusion-labs/pagefeather/blob/main/docs/guide/support-matrix.md
 - Results ledger: https://github.com/skyphusion-labs/pagefeather/blob/main/docs/results.md
 
 ## Paths
 - b-dosql: PHP and SQLite in one Durable Object (Workers Free or Paid)
-- Approach A: PHP in a Worker, MySQL through Hyperdrive (Workers Paid; real WooCommerce stores)
+- Approach A: PHP in a Worker, MySQL through Hyperdrive (Workers Paid; real WooCommerce stores; Azure Database for MySQL recommended)
 - Many sites: Workers for Platforms
 
 ## Labs
