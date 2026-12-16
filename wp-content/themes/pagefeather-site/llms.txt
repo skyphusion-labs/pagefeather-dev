@@ -33,6 +33,7 @@
 ## Experimental (on main, not in a release; test data only)
 - Bunny.net Edge Scripting: https://github.com/skyphusion-labs/pagefeather/blob/main/deploy/bunny/README.md
 - Wasmer Edge (WASIX engine): https://github.com/skyphusion-labs/pagefeather/blob/main/research/wasmer-edge/README.md
+- Gcore FastEdge (standard WASI): https://github.com/skyphusion-labs/pagefeather/blob/main/research/wasi-edge/README.md
 - Local Deno runtime: https://github.com/skyphusion-labs/pagefeather/blob/main/runtime/deno/README.md
 - Write-up: https://skyphusion.net/blog/pagefeather-experimental-edges/
 
