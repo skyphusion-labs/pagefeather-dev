@@ -13,7 +13,7 @@ $mark = get_template_directory_uri() . '/assets/img/mark.svg';
 		<p class="hero-eyebrow">Skyphusion Labs / open source</p>
 		<h1>WordPress on Cloudflare.<br><em>In your account.</em></h1>
 		<p class="hero-lede">Pagefeather runs WordPress and WooCommerce on Cloudflare Workers. You keep the tokens, the data, and the bill. There is no hosted funnel and no upsell.</p>
-		<p class="hero-lede"><strong>0.5.0 is out (pre-alpha, 2026-12-14).</strong> Azure Database for MySQL is now the recommended MySQL host, and <code class="inline-code">npx pagefeather@0.5.0 worker add</code> makes one MySQL site with one command. Test with it. Do not run a real shop on it yet. <a href="https://github.com/skyphusion-labs/pagefeather/releases/tag/v0.5.0" rel="noopener noreferrer">Release notes</a>. New on <code class="inline-code">main</code>: experimental paths for Bunny.net, Wasmer Edge and local Deno (below).</p>
+		<p class="hero-lede"><strong>0.5.0 is out (pre-alpha, 2026-12-14).</strong> Azure Database for MySQL is now the recommended MySQL host, and <code class="inline-code">npx pagefeather@0.5.0 worker add</code> makes one MySQL site with one command. Test with it. Do not run a real shop on it yet. <a href="https://github.com/skyphusion-labs/pagefeather/releases/tag/v0.5.0" rel="noopener noreferrer">Release notes</a>. New on <code class="inline-code">main</code>: experimental paths for Bunny.net, Wasmer Edge, Gcore FastEdge and local Deno (below).</p>
 		<div class="hero-actions">
 			<a class="btn btn--primary" href="/get-started/">Get started <span class="btn-arrow" aria-hidden="true">→</span></a>
 			<a class="btn btn--ghost" href="/limits/">Read the limits</a>
@@ -72,9 +72,9 @@ $mark = get_template_directory_uri() . '/assets/img/mark.svg';
 		<div class="section-head">
 			<p class="section-eyebrow">Experimental</p>
 			<h2>Other edges, under test</h2>
-			<p class="section-intro">The two supported paths run on Cloudflare. Three more paths are on <code class="inline-code">main</code>, not in a release. Use a throwaway account and test data. Do not run a real site or shop on them yet.</p>
+			<p class="section-intro">The two supported paths run on Cloudflare. Four more paths are on <code class="inline-code">main</code>, not in a release. Use a throwaway account and test data. Do not run a real site or shop on them yet.</p>
 		</div>
-		<div class="card-grid card-grid--3">
+		<div class="card-grid">
 			<article class="card">
 				<div class="card-meta"><span class="pill pill--amber">Experimental</span><span class="pill pill--teal">Bunny.net</span></div>
 				<h3>Bunny Edge Scripting</h3>
@@ -96,6 +96,17 @@ $mark = get_template_directory_uri() . '/assets/img/mark.svg';
 					<li>Uses PHP's development server; no conformance run yet</li>
 				</ul>
 				<a class="card-link" href="https://github.com/skyphusion-labs/pagefeather/blob/main/research/wasmer-edge/README.md" rel="noopener noreferrer">Wasmer guide and limits <span aria-hidden="true">→</span></a>
+			</article>
+			<article class="card">
+				<div class="card-meta"><span class="pill pill--amber">Experimental</span><span class="pill pill--rose">Gcore</span></div>
+				<h3>FastEdge (standard WASI)</h3>
+				<p>WordPress as a standard WASI HTTP component. Writes persist through a bridge to a D1 database in your Cloudflare account.</p>
+				<ul>
+					<li>Home page 12 of 12, median 448&nbsp;ms</li>
+					<li>Post writes, login and the dashboard worked</li>
+					<li>Hosted WooCommerce checkout fails (HTTP 532)</li>
+				</ul>
+				<a class="card-link" href="https://github.com/skyphusion-labs/pagefeather/blob/main/research/wasi-edge/README.md" rel="noopener noreferrer">FastEdge guide and limits <span aria-hidden="true">→</span></a>
 			</article>
 			<article class="card">
 				<div class="card-meta"><span class="pill pill--amber">Experimental</span><span class="pill pill--green">Local</span></div>
