@@ -107,6 +107,28 @@ get_header();
 		</div>
 		<a class="btn btn--primary" href="/get-started/">Get started <span class="btn-arrow" aria-hidden="true">→</span></a>
 	</section>
+	<section class="reveal">
+		<div class="section-head">
+			<p class="section-eyebrow">Experimental edges</p>
+			<h2>Bunny.net, Wasmer and Deno walls</h2>
+			<p class="section-intro">These paths are on <code class="inline-code">main</code>, not in a release. Each guide in the repository has the full list.</p>
+		</div>
+		<div class="table-wrap">
+			<table class="matrix">
+				<thead>
+					<tr><th>Platform</th><th>What you see</th><th>Status</th></tr>
+				</thead>
+				<tbody>
+					<tr><td><strong>Bunny.net</strong></td><td>WordPress browser suite 17 of 22 on Azure MySQL and 7 of 22 on Bunny Database. WooCommerce and Gutenberg suites not run.</td><td>Experimental</td></tr>
+					<tr><td><strong>Bunny.net</strong></td><td>SQLite checkout: 4 of 7 timed out, and the orders still saved. Use MySQL for any checkout test.</td><td>Test only</td></tr>
+					<tr><td><strong>Bunny.net</strong></td><td>Azure MySQL needs a firewall rule for each Bunny egress range. Reach from every Bunny location is not verified.</td><td>Open</td></tr>
+					<tr><td><strong>Wasmer</strong></td><td>Runs on PHP's development HTTP server. A supported path needs a production HTTP host.</td><td>Experimental</td></tr>
+					<tr><td><strong>Wasmer</strong></td><td>Media uploads need a Wasmer volume, offered in one region only. No conformance suite run.</td><td>Open</td></tr>
+					<tr><td><strong>Deno</strong></td><td>One local site on a loopback address. No scheduled jobs, mail or WooCommerce.</td><td>Local only</td></tr>
+				</tbody>
+			</table>
+		</div>
+	</section>
 </main>
 <?php
 get_footer();
