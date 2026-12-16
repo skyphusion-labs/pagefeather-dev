@@ -13,7 +13,7 @@ $mark = get_template_directory_uri() . '/assets/img/mark.svg';
 		<p class="hero-eyebrow">Skyphusion Labs / open source</p>
 		<h1>WordPress on Cloudflare.<br><em>In your account.</em></h1>
 		<p class="hero-lede">Pagefeather runs WordPress and WooCommerce on Cloudflare Workers. You keep the tokens, the data, and the bill. There is no hosted funnel and no upsell.</p>
-		<p class="hero-lede"><strong>0.5.0 is out (pre-alpha, 2026-12-14).</strong> Azure Database for MySQL is now the recommended MySQL host, and <code class="inline-code">npx pagefeather@0.5.0 worker add</code> makes one MySQL site with one command. Test with it. Do not run a real shop on it yet. <a href="https://github.com/skyphusion-labs/pagefeather/releases/tag/v0.5.0" rel="noopener noreferrer">Release notes</a>.</p>
+		<p class="hero-lede"><strong>0.5.0 is out (pre-alpha, 2026-12-14).</strong> Azure Database for MySQL is now the recommended MySQL host, and <code class="inline-code">npx pagefeather@0.5.0 worker add</code> makes one MySQL site with one command. Test with it. Do not run a real shop on it yet. <a href="https://github.com/skyphusion-labs/pagefeather/releases/tag/v0.5.0" rel="noopener noreferrer">Release notes</a>. New on <code class="inline-code">main</code>: experimental paths for Bunny.net, Wasmer Edge and local Deno (below).</p>
 		<div class="hero-actions">
 			<a class="btn btn--primary" href="/get-started/">Get started <span class="btn-arrow" aria-hidden="true">→</span></a>
 			<a class="btn btn--ghost" href="/limits/">Read the limits</a>
@@ -66,6 +66,50 @@ $mark = get_template_directory_uri() . '/assets/img/mark.svg';
 				<a class="card-link" href="/how-it-works/">How approach A works <span aria-hidden="true">→</span></a>
 			</article>
 		</div>
+	</section>
+
+	<section class="reveal">
+		<div class="section-head">
+			<p class="section-eyebrow">Experimental</p>
+			<h2>Other edges, under test</h2>
+			<p class="section-intro">The two supported paths run on Cloudflare. Three more paths are on <code class="inline-code">main</code>, not in a release. Use a throwaway account and test data. Do not run a real site or shop on them yet.</p>
+		</div>
+		<div class="card-grid card-grid--3">
+			<article class="card">
+				<div class="card-meta"><span class="pill pill--amber">Experimental</span><span class="pill pill--teal">Bunny.net</span></div>
+				<h3>Bunny Edge Scripting</h3>
+				<p>The engine runs in an Edge Script, with Bunny Database (SQLite) or your own MySQL over verified TLS. Media goes to Bunny Storage.</p>
+				<ul>
+					<li>WordPress browser suite: 17 of 22 on Azure MySQL, 7 of 22 on SQLite</li>
+					<li>7 of 7 test checkouts saved an order on Azure MySQL</li>
+					<li>SQLite checkout timed out 4 of 7 times: test only</li>
+				</ul>
+				<a class="card-link" href="https://github.com/skyphusion-labs/pagefeather/blob/main/deploy/bunny/README.md" rel="noopener noreferrer">Bunny guide and limits <span aria-hidden="true">→</span></a>
+			</article>
+			<article class="card">
+				<div class="card-meta"><span class="pill pill--amber">Experimental</span><span class="pill pill--violet">Wasmer</span></div>
+				<h3>Wasmer Edge (WASIX)</h3>
+				<p>A WASIX build of the engine with native PHP MySQL to Azure over verified TLS.</p>
+				<ul>
+					<li>WordPress installed; a WooCommerce checkout made an order</li>
+					<li>Home page p50 450&nbsp;ms (667&nbsp;ms with WooCommerce)</li>
+					<li>Uses PHP's development server; no conformance run yet</li>
+				</ul>
+				<a class="card-link" href="https://github.com/skyphusion-labs/pagefeather/blob/main/research/wasmer-edge/README.md" rel="noopener noreferrer">Wasmer guide and limits <span aria-hidden="true">→</span></a>
+			</article>
+			<article class="card">
+				<div class="card-meta"><span class="pill pill--amber">Experimental</span><span class="pill pill--green">Local</span></div>
+				<h3>Deno, on your machine</h3>
+				<p>One WordPress site on a loopback address, with the pinned engine and a local SQLite database. It is the base the Bunny path builds on.</p>
+				<ul>
+					<li>Boot and first page median 662&nbsp;ms (macOS arm64)</li>
+					<li>No scheduled jobs, mail or WooCommerce</li>
+					<li>Local only, not a host</li>
+				</ul>
+				<a class="card-link" href="https://github.com/skyphusion-labs/pagefeather/blob/main/runtime/deno/README.md" rel="noopener noreferrer">Deno guide <span aria-hidden="true">→</span></a>
+			</article>
+		</div>
+		<p style="margin-top:1.25rem;"><a class="card-link" href="https://skyphusion.net/blog/pagefeather-experimental-edges/" rel="noopener noreferrer">Read the write-up <span aria-hidden="true">→</span></a></p>
 	</section>
 
 	<section class="reveal">

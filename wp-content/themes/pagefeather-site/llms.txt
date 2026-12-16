@@ -30,6 +30,12 @@
 - Approach A: PHP in a Worker, MySQL through Hyperdrive (Workers Paid; real WooCommerce stores; Azure Database for MySQL recommended)
 - Many sites: Workers for Platforms
 
+## Experimental (on main, not in a release; test data only)
+- Bunny.net Edge Scripting: https://github.com/skyphusion-labs/pagefeather/blob/main/deploy/bunny/README.md
+- Wasmer Edge (WASIX engine): https://github.com/skyphusion-labs/pagefeather/blob/main/research/wasmer-edge/README.md
+- Local Deno runtime: https://github.com/skyphusion-labs/pagefeather/blob/main/runtime/deno/README.md
+- Write-up: https://skyphusion.net/blog/pagefeather-experimental-edges/
+
 ## Labs
 - Skyphusion Labs: https://skyphusion.org
 - Engineering blog: https://skyphusion.net
