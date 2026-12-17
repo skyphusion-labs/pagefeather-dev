@@ -10,7 +10,7 @@ get_header();
 	<div class="page-hero reveal">
 		<p class="hero-eyebrow">Architecture</p>
 		<h1>How it <em>works</em></h1>
-		<p class="lede">Pagefeather is a framework. Your Cloudflare account runs the site. The code lives in the public repository. You keep the tokens, the data, and the bill.</p>
+		<p class="lede">Pagefeather is a framework. It builds PHP as WebAssembly and gives each edge platform a thin host layer. Your own account runs the site; this page covers Cloudflare, the supported target. The code lives in the public repository. You keep the tokens, the data, and the bill.</p>
 	</div>
 
 	<section class="reveal">

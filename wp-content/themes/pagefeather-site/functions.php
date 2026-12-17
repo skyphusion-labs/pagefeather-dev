@@ -107,7 +107,7 @@ add_action('wp_head', static function (): void {
 add_filter('document_title_parts', static function (array $parts): array {
 	if (is_front_page()) {
 		$parts['title'] = 'Pagefeather';
-		$parts['tagline'] = 'WordPress and WooCommerce on your Cloudflare account';
+		$parts['tagline'] = 'WordPress and WooCommerce at the edge, in your own accounts';
 	}
 	return $parts;
 });

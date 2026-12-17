@@ -1,6 +1,7 @@
 # pagefeather.dev
 
-> WordPress and WooCommerce on Cloudflare, in your own Cloudflare account.
+> A multi-edge framework for WordPress and WooCommerce, in your own accounts.
+> Supported on Cloudflare Workers; experimental on Bunny.net, Wasmer Edge, Gcore FastEdge and Azion.
 > Open source. No hosted funnel. You keep the tokens, the data, and the bill.
 
 ## Product
@@ -25,7 +26,7 @@
 - Support matrix: https://github.com/skyphusion-labs/pagefeather/blob/main/docs/guide/support-matrix.md
 - Results ledger: https://github.com/skyphusion-labs/pagefeather/blob/main/docs/results.md
 
-## Paths
+## Supported paths (Cloudflare)
 - b-dosql: PHP and SQLite in one Durable Object (Workers Free or Paid)
 - Approach A: PHP in a Worker, MySQL through Hyperdrive (Workers Paid; real WooCommerce stores; Azure Database for MySQL recommended)
 - Many sites: Workers for Platforms
@@ -33,7 +34,8 @@
 ## Experimental (on main, not in a release; test data only)
 - Bunny.net Edge Scripting: https://github.com/skyphusion-labs/pagefeather/blob/main/deploy/bunny/README.md
 - Wasmer Edge (WASIX engine): https://github.com/skyphusion-labs/pagefeather/blob/main/research/wasmer-edge/README.md
-- Gcore FastEdge (standard WASI): https://github.com/skyphusion-labs/pagefeather/blob/main/research/wasi-edge/README.md
+- Gcore FastEdge (standard WASI): https://github.com/skyphusion-labs/pagefeather/blob/main/deploy/fastedge/README.md
+- Azion Functions: https://github.com/skyphusion-labs/pagefeather/blob/main/deploy/azion/README.md
 - Local Deno runtime: https://github.com/skyphusion-labs/pagefeather/blob/main/runtime/deno/README.md
 - Write-up: https://skyphusion.net/blog/pagefeather-experimental-edges/
 
