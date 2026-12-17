@@ -10,7 +10,7 @@ get_header();
 	<div class="page-hero reveal">
 		<p class="hero-eyebrow">Project</p>
 		<h1>About <em>Pagefeather</em></h1>
-		<p class="lede">An open-source framework for WordPress and WooCommerce on Cloudflare. Two paths ship today. You run everything in your own account.</p>
+		<p class="lede">An open-source, multi-edge framework for WordPress and WooCommerce. Two Cloudflare paths ship today, and four more edge platforms are under test. You run everything in your own accounts.</p>
 	</div>
 
 	<section class="reveal">
@@ -21,7 +21,7 @@ get_header();
 		<div class="card-grid">
 			<article class="card">
 				<h3>No hosted product</h3>
-				<p>There is no Pagefeather cloud. Your Cloudflare account runs the site.</p>
+				<p>There is no Pagefeather cloud. Your own edge account runs the site.</p>
 			</article>
 			<article class="card">
 				<h3>No funnel</h3>

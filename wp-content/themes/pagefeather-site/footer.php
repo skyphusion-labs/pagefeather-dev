@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) {
 	<div>
 		<strong style="color:var(--fg);font-weight:600;">Pagefeather</strong>
 		<span> · GPL-2.0 · Skyphusion Labs</span>
-		<p style="margin:0.4rem 0 0;max-width:36rem;">You run it in your own Cloudflare account. There is no hosted product and no upsell.</p>
+		<p style="margin:0.4rem 0 0;max-width:36rem;">You run it in your own accounts, on the edge you choose. There is no hosted product and no upsell.</p>
 	</div>
 	<div class="footer-links">
 		<a href="/how-it-works/">How it works</a>

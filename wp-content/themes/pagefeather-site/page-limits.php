@@ -110,7 +110,7 @@ get_header();
 	<section class="reveal">
 		<div class="section-head">
 			<p class="section-eyebrow">Experimental edges</p>
-			<h2>Bunny.net, Wasmer, FastEdge and Deno walls</h2>
+			<h2>Bunny.net, Wasmer, FastEdge, Azion and Deno walls</h2>
 			<p class="section-intro">These paths are on <code class="inline-code">main</code>, not in a release. Each guide in the repository has the full list.</p>
 		</div>
 		<div class="table-wrap">
@@ -124,8 +124,11 @@ get_header();
 					<tr><td><strong>Bunny.net</strong></td><td>Azure MySQL needs a firewall rule for each Bunny egress range. Reach from every Bunny location is not verified.</td><td>Open</td></tr>
 					<tr><td><strong>Wasmer</strong></td><td>Runs on PHP's development HTTP server. A supported path needs a production HTTP host.</td><td>Experimental</td></tr>
 					<tr><td><strong>Wasmer</strong></td><td>Media uploads need a Wasmer volume, offered in one region only. No conformance suite run.</td><td>Open</td></tr>
+					<tr><td><strong>Wasmer</strong></td><td>Managed MySQL TLS runs with chain checks off (Wasmer uses a private CA). Plugin installs in the lifecycle check returned HTTP 502. A probe from Wasmer in Roubaix to Azure MySQL timed out.</td><td>Open</td></tr>
 					<tr><td><strong>FastEdge</strong></td><td>WooCommerce checkout returns HTTP 532 when hosted (execution and memory limits). It passed only in local runners.</td><td>Open</td></tr>
-					<tr><td><strong>FastEdge</strong></td><td>Writes need a bridge to a D1 database in your Cloudflare account. The full browser bundle in one app exceeded the memory limit; split apps work. No CLI path yet.</td><td>Experimental</td></tr>
+					<tr><td><strong>FastEdge</strong></td><td>Writes need a bridge to a D1 database in your Cloudflare account. The full browser bundle in one app exceeded the memory limit; split apps work. The experimental CLI needs a prebuilt component and a relay you set up.</td><td>Experimental</td></tr>
+					<tr><td><strong>Azion</strong></td><td>Runs behind a Cloudflare Workers gateway. SQLite snapshots are capped at 1,900,000 bytes.</td><td>Experimental</td></tr>
+					<tr><td><strong>Azion</strong></td><td>On a restored SQLite site, a new cart write returned HTTP 503. A first seed or dashboard request sometimes needed a retry.</td><td>Open</td></tr>
 					<tr><td><strong>Deno</strong></td><td>One local site on a loopback address. No scheduled jobs, mail or WooCommerce.</td><td>Local only</td></tr>
 				</tbody>
 			</table>
