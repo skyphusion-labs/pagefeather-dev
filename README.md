@@ -34,7 +34,13 @@ CODE_ONLY=1 IMPORT_CONTENT="$MARKETING/wp-content" IMPORT_THEMES=pagefeather-sit
   NAME=pagefeather ./deploy/deploy.sh
 ```
 
-1. Run it first with `DRY_RUN=1`. Compare the vars and bindings in `runtime/wrangler.deploy.pagefeather.toml` with the live Worker's active version. Deploy only when they match.
+1. Run it first with `DRY_RUN=1`. Then compare the rendered config with the live Worker's active version (read only). Run the helper from the release checkout the site deploys from, with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` set:
+
+   ```sh
+   python3 -I /path/to/engine-main/deploy/live-bindings-diff.py pagefeather --toml runtime/wrangler.deploy.pagefeather.toml
+   ```
+
+   Exit 0 means a match. Exit 1 prints each difference; exit 2 means it could not measure. A secret that exists live only is listed as "secret kept" and is expected. Deploy only on exit 0. The helper is not in the v0.5.0 tag this site deploys from: run it from a `main` checkout of the engine until a release carries it (skyphusion-labs/pagefeather#3003).
 2. Run it without `DRY_RUN`.
 3. Purge the host. The zone caches guest HTML for one year, and purge on publish is not built for this site:
 
