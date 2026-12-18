@@ -8,7 +8,7 @@ if (!defined('ABSPATH')) {
 	exit;
 }
 $current = pagefeather_current_path();
-$pf_desc = 'A multi-edge framework for WordPress and WooCommerce, in your own accounts. Supported on Cloudflare; experimental on Bunny.net, Wasmer, Gcore FastEdge and Azion. Open source. No hosted funnel.';
+$pf_desc = 'A multi-edge framework for WordPress and WooCommerce, in your own accounts. Supported on Cloudflare; Preview on Bunny.net and Azion; Research on Wasmer and Gcore FastEdge. Open source. No hosted funnel.';
 $pf_title = wp_get_document_title();
 $pf_url = wp_get_canonical_url();
 if (!$pf_url) {

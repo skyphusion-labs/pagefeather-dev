@@ -334,6 +334,7 @@ section { margin: 3.75rem 0; }
 .pill--violet { color: var(--violet); background: rgba(167, 139, 250, 0.1); border-color: rgba(167, 139, 250, 0.25); }
 .pill--green { color: var(--green); background: rgba(52, 211, 153, 0.1); border-color: rgba(52, 211, 153, 0.25); }
 .pill--rose { color: var(--danger); background: rgba(251, 113, 133, 0.1); border-color: rgba(251, 113, 133, 0.25); }
+.pill--muted { color: var(--muted); background: rgba(123, 141, 168, 0.1); border-color: rgba(123, 141, 168, 0.25); }
 
 .card-grid {
   display: grid;
