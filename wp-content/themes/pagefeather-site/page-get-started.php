@@ -52,7 +52,7 @@ cd pagefeather
 export CLOUDFLARE_API_TOKEN=...
 export ACCOUNT_ID=...
 VARIANT=b-dosql MEDIA=1 BENCH=0 NAME=my-site ./deploy/deploy.sh</code></pre>
-			<p>The script prints the site address. On our test machine (Linux, 4 CPUs) this took about 90 seconds. On a 2 vCPU, 2 GB box it took 219 to 256 seconds. WooCommerce does not install on Workers Free (#2178); use Workers Paid for a shop.</p>
+			<p>The script prints the site address. On our test machine (Linux, 4 CPUs) this took about 90 seconds. On a 2 vCPU, 2 GB box it took 219 to 256 seconds. Use b-dosql for WordPress only. We do not recommend WooCommerce on b-dosql until the write-loss defects are fixed (#1022). For a store, use the MySQL path below.</p>
 			<p><strong>Admin password</strong></p>
 			<pre class="code-block"><code>cd deploy/terraform
 terraform workspace select my-site
@@ -81,7 +81,7 @@ npx pagefeather@0.5.0 worker add --kind a my-site \
 				<h3>Many sites</h3>
 				<pre class="code-block" style="margin-top:0.75rem;"><code>export SITES="blog"
 ./deploy/wfp/up.sh
-./deploy/wfp/site add shop</code></pre>
+./deploy/wfp/site add news</code></pre>
 				<p>Needs Workers for Platforms Paid. Operator flow in <code class="inline-code">docs/guide/operator.md</code>. On a SaaS zone the npm package does the same with no clone: <code class="inline-code">npx pagefeather@0.5.0 wfp site add</code>. The 0.4 spelling without <code class="inline-code">wfp</code> still works until 0.6.0.</p>
 			</article>
 			<article class="card">
