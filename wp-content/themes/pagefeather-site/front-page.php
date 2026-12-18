@@ -12,8 +12,8 @@ $mark = get_template_directory_uri() . '/assets/img/mark.svg';
 		<img class="hero-mark" src="<?php echo esc_url($mark); ?>" width="96" height="96" alt="Pagefeather">
 		<p class="hero-eyebrow">Skyphusion Labs / open source</p>
 		<h1>WordPress at the edge.<br><em>In your account.</em></h1>
-		<p class="hero-lede">Pagefeather is a multi-edge framework for WordPress and WooCommerce. One engine runs PHP as WebAssembly, and each edge platform gets a thin host layer. Cloudflare Workers is the supported target. Bunny.net, Wasmer Edge, Gcore FastEdge and Azion are under test. You keep the tokens, the data, and the bill. There is no hosted funnel and no upsell.</p>
-		<p class="hero-lede"><strong>0.5.0 is out (pre-alpha, 2026-12-14).</strong> Azure Database for MySQL is now the recommended MySQL host, and <code class="inline-code">npx pagefeather@0.5.0 worker add</code> makes one MySQL site with one command. Test with it. Do not run a real shop on it yet. <a href="https://github.com/skyphusion-labs/pagefeather/releases/tag/v0.5.0" rel="noopener noreferrer">Release notes</a>. New on <code class="inline-code">main</code>: experimental paths for Bunny.net, Wasmer Edge, Gcore FastEdge, Azion and local Deno (below).</p>
+		<p class="hero-lede">Pagefeather is a multi-edge framework for WordPress and WooCommerce. One engine runs PHP as WebAssembly, and each edge platform gets a thin host layer. Cloudflare Workers is Supported. Bunny.net and Azion are in Preview. Wasmer Edge and Gcore FastEdge are in Research. You keep the tokens, the data, and the bill. There is no hosted funnel and no upsell.</p>
+		<p class="hero-lede"><strong>0.5.0 is out (pre-alpha, 2026-12-14).</strong> Azure Database for MySQL is now the recommended MySQL host, and <code class="inline-code">npx pagefeather@0.5.0 worker add</code> makes one MySQL site with one command. Test with it. Do not run a real shop on it yet. <a href="https://github.com/skyphusion-labs/pagefeather/releases/tag/v0.5.0" rel="noopener noreferrer">Release notes</a>. New on <code class="inline-code">main</code>: Preview paths for Bunny.net and Azion, and Research paths for Wasmer Edge, Gcore FastEdge and local Deno (below).</p>
 		<div class="hero-actions">
 			<a class="btn btn--primary" href="/get-started/">Get started <span class="btn-arrow" aria-hidden="true">→</span></a>
 			<a class="btn btn--ghost" href="/limits/">Read the limits</a>
@@ -34,7 +34,7 @@ $mark = get_template_directory_uri() . '/assets/img/mark.svg';
 		<div class="section-head">
 			<p class="section-eyebrow">Supported: Cloudflare</p>
 			<h2>Pick the database that fits the store</h2>
-			<p class="section-intro">Both Cloudflare paths ship today, and both are measured against stock WordPress. The built-in database path is simple. The MySQL path is for a real shop that must scale out.</p>
+			<p class="section-intro">Both Cloudflare paths ship today, and both are measured against stock WordPress. The built-in database path is simple and is for WordPress sites. The MySQL path is for any store.</p>
 		</div>
 		<div class="card-grid">
 			<article class="card">
@@ -43,7 +43,7 @@ $mark = get_template_directory_uri() . '/assets/img/mark.svg';
 					<span class="pill pill--green">Free or Paid</span>
 				</div>
 				<h3>Built-in database</h3>
-				<p>PHP and SQLite live in one Durable Object. You need no MySQL server. Fits WordPress and a light storefront.</p>
+				<p>PHP and SQLite live in one Durable Object. You need no MySQL server. Fits WordPress sites. We do not recommend WooCommerce here until the write-loss defects are fixed.</p>
 				<ul>
 					<li>One writer, one region per site</li>
 					<li>About 5 uncached requests a second</li>
@@ -70,24 +70,35 @@ $mark = get_template_directory_uri() . '/assets/img/mark.svg';
 
 	<section class="reveal">
 		<div class="section-head">
-			<p class="section-eyebrow">Experimental</p>
-			<h2>More edges, under test</h2>
-			<p class="section-intro">The same WordPress runs on four more edge platforms, plus a local lab. Each is on <code class="inline-code">main</code>, not in a release, with no conformance run yet. Use a throwaway account and test data. Do not run a real site or shop on them yet.</p>
+			<p class="section-eyebrow">Preview and Research</p>
+			<h2>More edges</h2>
+			<p class="section-intro">The same WordPress runs on four more edge platforms, plus a local lab. Each is on <code class="inline-code">main</code>, not in a release, with no conformance run yet. <strong>Preview:</strong> a <code class="inline-code">pagefeather</code> command installs a site in your own account, and installs, checkouts and recovery are measured. Read the limits and keep a backup. <strong>Research:</strong> the engine runs there and we measure it, but there is no install path for a real site yet.</p>
 		</div>
 		<div class="card-grid">
 			<article class="card">
-				<div class="card-meta"><span class="pill pill--amber">Experimental</span><span class="pill pill--teal">Bunny.net</span></div>
+				<div class="card-meta"><span class="pill pill--amber">Preview</span><span class="pill pill--teal">Bunny.net</span></div>
 				<h3>Bunny Edge Scripting</h3>
 				<p>The engine runs in an Edge Script, with Bunny Database (SQLite) or your own MySQL over verified TLS. Media goes to Bunny Storage.</p>
 				<ul>
 					<li>WordPress browser suite: 17 of 22 on Azure MySQL, 7 of 22 on SQLite</li>
 					<li>7 of 7 test checkouts saved an order on Azure MySQL</li>
-					<li>SQLite checkout timed out 4 of 7 times: test only</li>
+					<li>SQLite checkout timed out 4 of 7 times: use MySQL for a store</li>
 				</ul>
 				<a class="card-link" href="https://github.com/skyphusion-labs/pagefeather/blob/main/deploy/bunny/README.md" rel="noopener noreferrer">Bunny guide and limits <span aria-hidden="true">→</span></a>
 			</article>
 			<article class="card">
-				<div class="card-meta"><span class="pill pill--amber">Experimental</span><span class="pill pill--violet">Wasmer</span></div>
+				<div class="card-meta"><span class="pill pill--amber">Preview</span><span class="pill pill--teal">Azion</span></div>
+				<h3>Azion Functions</h3>
+				<p>Private WordPress and WooCommerce staging behind a Cloudflare Workers gateway, on SQLite snapshots or Azure MySQL through Hyperdrive. A <code class="inline-code">pagefeather azion</code> command runs the whole lifecycle.</p>
+				<ul>
+					<li>Both backends: admin, publishing, checkout, media, cron and mail passed</li>
+					<li>Backup, restore and rollback worked from a packed npm tarball</li>
+					<li>SQLite snapshots capped at 1.9&nbsp;MB; a restored cart write returned 503</li>
+				</ul>
+				<a class="card-link" href="https://github.com/skyphusion-labs/pagefeather/blob/main/deploy/azion/README.md" rel="noopener noreferrer">Azion guide and limits <span aria-hidden="true">→</span></a>
+			</article>
+			<article class="card">
+				<div class="card-meta"><span class="pill pill--muted">Research</span><span class="pill pill--violet">Wasmer</span></div>
 				<h3>Wasmer Edge (WASIX)</h3>
 				<p>A WASIX build of the engine with native PHP MySQL: Wasmer-managed, or Azure over verified TLS. Media on a Wasmer volume, with staged releases and rollback.</p>
 				<ul>
@@ -98,9 +109,9 @@ $mark = get_template_directory_uri() . '/assets/img/mark.svg';
 				<a class="card-link" href="https://github.com/skyphusion-labs/pagefeather/blob/main/research/wasmer-edge/README.md" rel="noopener noreferrer">Wasmer guide and limits <span aria-hidden="true">→</span></a>
 			</article>
 			<article class="card">
-				<div class="card-meta"><span class="pill pill--amber">Experimental</span><span class="pill pill--rose">Gcore</span></div>
+				<div class="card-meta"><span class="pill pill--muted">Research</span><span class="pill pill--rose">Gcore</span></div>
 				<h3>FastEdge (standard WASI)</h3>
-				<p>WordPress as a standard WASI HTTP component. Writes persist through a bridge to a D1 database in your Cloudflare account. An experimental <code class="inline-code">pagefeather fastedge</code> command adds, updates and rolls back a site.</p>
+				<p>WordPress as a standard WASI HTTP component. Writes persist through a bridge to a D1 database in your Cloudflare account. A <code class="inline-code">pagefeather fastedge</code> command adds, updates and rolls back a site.</p>
 				<ul>
 					<li>Home page 12 of 12, median 448&nbsp;ms</li>
 					<li>Post writes, login and the dashboard worked</li>
@@ -109,18 +120,7 @@ $mark = get_template_directory_uri() . '/assets/img/mark.svg';
 				<a class="card-link" href="https://github.com/skyphusion-labs/pagefeather/blob/main/deploy/fastedge/README.md" rel="noopener noreferrer">FastEdge guide and limits <span aria-hidden="true">→</span></a>
 			</article>
 			<article class="card">
-				<div class="card-meta"><span class="pill pill--amber">Experimental</span><span class="pill pill--teal">Azion</span></div>
-				<h3>Azion Functions</h3>
-				<p>Private WordPress and WooCommerce staging behind a Cloudflare Workers gateway, on SQLite snapshots or Azure MySQL through Hyperdrive. An experimental <code class="inline-code">pagefeather azion</code> command runs the whole lifecycle.</p>
-				<ul>
-					<li>Both backends: admin, publishing, checkout, media, cron and mail passed</li>
-					<li>Backup, restore and rollback worked from a packed npm tarball</li>
-					<li>SQLite snapshots capped at 1.9&nbsp;MB; a restored cart write returned 503</li>
-				</ul>
-				<a class="card-link" href="https://github.com/skyphusion-labs/pagefeather/blob/main/deploy/azion/README.md" rel="noopener noreferrer">Azion guide and limits <span aria-hidden="true">→</span></a>
-			</article>
-			<article class="card">
-				<div class="card-meta"><span class="pill pill--amber">Experimental</span><span class="pill pill--green">Local</span></div>
+				<div class="card-meta"><span class="pill pill--muted">Research</span><span class="pill pill--green">Local</span></div>
 				<h3>Deno, on your machine</h3>
 				<p>One WordPress site on a loopback address, with the pinned engine and a local SQLite database. It is the lab the Bunny path grew from.</p>
 				<ul>
@@ -169,7 +169,7 @@ $mark = get_template_directory_uri() . '/assets/img/mark.svg';
 			<article class="card">
 				<div class="card-meta"><span class="pill pill--rose">Tracked limit</span><span class="pill pill--amber">#1572</span></div>
 				<h3>WooCommerce on b-dosql</h3>
-				<p>A light storefront only. Under WooCommerce load the Durable Object isolate can reset for memory and lose a write. The site then shows an error; it never says "saved" for a lost write. On the 0.5.0 candidate it passed 171 of 229 WooCommerce tests. A real store uses MySQL.</p>
+				<p>We do not recommend WooCommerce here until the write-loss defects are fixed. Under WooCommerce load the Durable Object isolate can reset for memory and lose a write. The site then shows an error; it never says "saved" for a lost write. On the 0.5.0 candidate it passed 171 of 229 WooCommerce tests. Any store uses MySQL.</p>
 			</article>
 			<article class="card">
 				<div class="card-meta"><span class="pill pill--amber">#1169</span><span class="pill pill--violet">Cold start</span></div>

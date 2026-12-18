@@ -1,7 +1,7 @@
 # pagefeather.dev
 
 > A multi-edge framework for WordPress and WooCommerce, in your own accounts.
-> Supported on Cloudflare Workers; experimental on Bunny.net, Wasmer Edge, Gcore FastEdge and Azion.
+> Supported on Cloudflare Workers; Preview on Bunny.net and Azion; Research on Wasmer Edge and Gcore FastEdge.
 > Open source. No hosted funnel. You keep the tokens, the data, and the bill.
 
 ## Product
@@ -31,11 +31,13 @@
 - Approach A: PHP in a Worker, MySQL through Hyperdrive (Workers Paid; real WooCommerce stores; Azure Database for MySQL recommended)
 - Many sites: Workers for Platforms
 
-## Experimental (on main, not in a release; test data only)
+## Preview (on main, not in a release; a pagefeather command installs a site; no conformance run yet)
 - Bunny.net Edge Scripting: https://github.com/skyphusion-labs/pagefeather/blob/main/deploy/bunny/README.md
+- Azion Functions: https://github.com/skyphusion-labs/pagefeather/blob/main/deploy/azion/README.md
+
+## Research (on main; the engine runs and is measured; no install path for a real site yet)
 - Wasmer Edge (WASIX engine): https://github.com/skyphusion-labs/pagefeather/blob/main/research/wasmer-edge/README.md
 - Gcore FastEdge (standard WASI): https://github.com/skyphusion-labs/pagefeather/blob/main/deploy/fastedge/README.md
-- Azion Functions: https://github.com/skyphusion-labs/pagefeather/blob/main/deploy/azion/README.md
 - Local Deno runtime: https://github.com/skyphusion-labs/pagefeather/blob/main/runtime/deno/README.md
 - Write-up: https://skyphusion.net/blog/pagefeather-experimental-edges/
 
