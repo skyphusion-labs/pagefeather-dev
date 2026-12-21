@@ -33,13 +33,13 @@
 - Many sites: Workers for Platforms
 
 ## Preview (0.7.2; a pagefeather command installs a site; no conformance run yet)
-- Bunny.net Edge Scripting: https://github.com/skyphusion-labs/pagefeather/blob/main/deploy/bunny/README.md
-- Azion Functions: https://github.com/skyphusion-labs/pagefeather/blob/main/deploy/azion/README.md
+- Bunny.net Edge Scripting: https://github.com/skyphusion-labs/pagefeather/blob/v0.7.2/deploy/bunny/README.md
+- Azion Functions: https://github.com/skyphusion-labs/pagefeather/blob/v0.7.2/deploy/azion/README.md
 
 ## Research (experimental targets, local Deno requires a checkout)
-- Wasmer Edge (WASIX engine): https://github.com/skyphusion-labs/pagefeather/blob/main/research/wasmer-edge/README.md
-- Gcore FastEdge (standard WASI): https://github.com/skyphusion-labs/pagefeather/blob/main/deploy/fastedge/README.md
-- Local Deno runtime: https://github.com/skyphusion-labs/pagefeather/blob/main/runtime/deno/README.md
+- Wasmer Edge (WASIX engine): https://github.com/skyphusion-labs/pagefeather/blob/v0.7.2/research/wasmer-edge/README.md
+- Gcore FastEdge (standard WASI): https://github.com/skyphusion-labs/pagefeather/blob/v0.7.2/deploy/fastedge/README.md
+- Local Deno runtime: https://github.com/skyphusion-labs/pagefeather/blob/v0.7.2/runtime/deno/README.md
 - Write-up: https://skyphusion.net/blog/pagefeather-experimental-edges/
 
 ## Labs

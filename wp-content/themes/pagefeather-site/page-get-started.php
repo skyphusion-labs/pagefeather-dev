@@ -82,7 +82,7 @@ get_header();
   PLACEMENT=azure:westus2 \
   HYPERDRIVE_SQL_MODE=ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION \
   WOO_ACTIVE=1 MEDIA=1 BENCH=0 NAME=my-store ./deploy/deploy.sh</code></pre>
-				<p>The clone path, pre-alpha. You need Workers Paid and a MySQL 8 or MariaDB server with SSL and port 3306 open to Cloudflare. We recommend Azure Database for MySQL: <code class="inline-code">db create azure</code> makes a per-site database and a least-privilege user, and Hyperdrive checks the server name (<code class="inline-code">VERIFY_IDENTITY</code>). Step by step: <a href="https://github.com/skyphusion-labs/pagefeather/blob/v0.7.2/docs/guide/start-here-mysql.md" rel="noopener noreferrer">start-here-mysql.md</a>.</p>
+				<p>The clone path, pre-alpha. You need Workers Paid and a MySQL 8 or MariaDB server with SSL and port 3306 open to Cloudflare. We recommend Azure Database for MySQL: <code class="inline-code">onboard azure</code> makes a per-site database and a least-privilege user, and Hyperdrive checks the server name (<code class="inline-code">VERIFY_IDENTITY</code>). Step by step: <a href="https://github.com/skyphusion-labs/pagefeather/blob/v0.7.2/docs/guide/start-here-mysql.md" rel="noopener noreferrer">start-here-mysql.md</a>.</p>
 			</article>
 		</div>
 	</section>
