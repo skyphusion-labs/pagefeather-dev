@@ -10,7 +10,7 @@ get_header();
 	<div class="page-hero reveal">
 		<p class="hero-eyebrow">Product truth</p>
 		<h1>Limits you should <em>know</em></h1>
-		<p class="lede">Friendly never means selling. These limits sit next to every capability. Read them before you design a store around this stack.</p>
+		<p class="lede"><strong>SQLite restore in 0.7.2.</strong> A standalone SQLite restore can stop with HTTP 404 on the first import. Verify the partial site name and follow the <a href="https://github.com/skyphusion-labs/pagefeather/blob/v0.7.2/docs/guide/limits.md#L262">cleanup steps</a> before you retry with a new name.</p>
 	</div>
 
 	<section class="reveal">
@@ -111,7 +111,7 @@ get_header();
 		<div class="section-head">
 			<p class="section-eyebrow">Preview and Research edges</p>
 			<h2>Bunny.net, Wasmer, FastEdge, Azion and Deno walls</h2>
-			<p class="section-intro">These paths are on <code class="inline-code">main</code>, not in a release. Bunny.net and Azion are in Preview; Wasmer, FastEdge and Deno are in Research. Each guide in the repository has the full list.</p>
+			<p class="section-intro">In 0.7.2, Bunny.net and Azion are in Preview. Wasmer Edge and Gcore FastEdge are experimental. Use disposable sites for research. Deno runs locally from a checkout only. Cloudflare Workers remains the only supported platform.</p>
 		</div>
 		<div class="table-wrap">
 			<table class="matrix">

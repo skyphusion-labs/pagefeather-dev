@@ -13,14 +13,14 @@ $mark = get_template_directory_uri() . '/assets/img/mark.svg';
 		<p class="hero-eyebrow">Skyphusion Labs / open source</p>
 		<h1>WordPress at the edge.<br><em>In your account.</em></h1>
 		<p class="hero-lede">Pagefeather is a multi-edge framework for WordPress and WooCommerce. One engine runs PHP as WebAssembly, and each edge platform gets a thin host layer. Cloudflare Workers is Supported. Bunny.net and Azion are in Preview. Wasmer Edge and Gcore FastEdge are in Research. You keep the tokens, the data, and the bill. There is no hosted funnel and no upsell.</p>
-		<p class="hero-lede"><strong>0.5.0 is out (pre-alpha, 2026-12-14).</strong> Azure Database for MySQL is now the recommended MySQL host, and <code class="inline-code">npx pagefeather@0.5.0 worker add</code> makes one MySQL site with one command. Test with it. Do not run a real shop on it yet. <a href="https://github.com/skyphusion-labs/pagefeather/releases/tag/v0.5.0" rel="noopener noreferrer">Release notes</a>. New on <code class="inline-code">main</code>: Preview paths for Bunny.net and Azion, and Research paths for Wasmer Edge, Gcore FastEdge and local Deno (below).</p>
+		<p class="hero-lede"><strong><a href="https://github.com/skyphusion-labs/pagefeather/releases/tag/v0.7.2">Pagefeather 0.7.2</a> is out (pre-alpha, 2026-12-21).</strong> The CLI now reports failed address lookups and incomplete MySQL installs. It checks Cloudflare Pages deployment history before removing storage. Use it for testing. Do not run a live shop on it yet. <a href="/limits/">Read the limits</a>.</p>
 		<div class="hero-actions">
 			<a class="btn btn--primary" href="/get-started/">Get started <span class="btn-arrow" aria-hidden="true">→</span></a>
 			<a class="btn btn--ghost" href="/limits/">Read the limits</a>
 			<a class="btn btn--ghost" href="https://github.com/skyphusion-labs/pagefeather" rel="noopener noreferrer">GitHub</a>
 		</div>
 		<dl class="hero-stats">
-			<div class="stat"><dt>Release</dt><dd>0.5.0</dd></div>
+			<div class="stat"><dt>Release</dt><dd>0.7.2</dd></div>
 			<div class="stat"><dt>License</dt><dd>GPL-2.0</dd></div>
 			<div class="stat"><dt>Price</dt><dd>$0</dd></div>
 			<div class="stat"><dt>Hosted?</dt><dd>No</dd></div>
@@ -72,7 +72,7 @@ $mark = get_template_directory_uri() . '/assets/img/mark.svg';
 		<div class="section-head">
 			<p class="section-eyebrow">Preview and Research</p>
 			<h2>More edges</h2>
-			<p class="section-intro">The same WordPress runs on four more edge platforms, plus a local lab. Each is on <code class="inline-code">main</code>, not in a release, with no conformance run yet. <strong>Preview:</strong> a <code class="inline-code">pagefeather</code> command installs a site in your own account, and installs, checkouts and recovery are measured. Read the limits and keep a backup. <strong>Research:</strong> the engine runs there and we measure it, but there is no install path for a real site yet.</p>
+			<p class="section-intro">In 0.7.2, Bunny.net and Azion are in Preview. Wasmer Edge and Gcore FastEdge are experimental. Use disposable sites for research. Deno runs locally from a checkout only. Cloudflare Workers remains the only supported platform.</p>
 		</div>
 		<div class="card-grid">
 			<article class="card">

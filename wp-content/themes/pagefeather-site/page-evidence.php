@@ -11,7 +11,7 @@ $gh = 'https://github.com/skyphusion-labs/pagefeather/blob/main';
 	<div class="page-hero reveal">
 		<p class="hero-eyebrow">Ledger</p>
 		<h1>Evidence, not <em>claims</em></h1>
-		<p class="lede">A result is measured only after a real deploy on that plan and a test. A documentation page alone is not a measurement. A third-party claim is not a measurement.</p>
+		<p class="lede">The <a href="https://github.com/skyphusion-labs/pagefeather/blob/v0.7.2/docs/results/runs/3756-cli-candidate.md">0.7.2 candidate tests</a> cover selected CLI operations. Follow the <a href="https://github.com/skyphusion-labs/pagefeather/issues/3790">full 0.7.2 test round</a> separately. The results below belong to the builds shown.</p>
 	</div>
 
 	<section class="reveal">

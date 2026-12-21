@@ -5,10 +5,11 @@
 > Open source. No hosted funnel. You keep the tokens, the data, and the bill.
 
 ## Product
-- Release: 0.5.0 (pre-alpha, 2026-12-14). Azure Database for MySQL is the recommended MySQL host: https://github.com/skyphusion-labs/pagefeather/releases/tag/v0.5.0
-- npm package: npx pagefeather@0.5.0 --help (published with npm provenance)
-- One MySQL site, one command (Workers Paid): https://github.com/skyphusion-labs/pagefeather/blob/v0.5.0/docs/guide/start-paid.md
-- MySQL start page (clone path): https://github.com/skyphusion-labs/pagefeather/blob/v0.5.0/docs/guide/start-here-mysql.md
+- Release: 0.7.2 (pre-alpha, 2026-12-21). Azure Database for MySQL is the recommended MySQL host: https://github.com/skyphusion-labs/pagefeather/releases/tag/v0.7.2
+- npm package: npx pagefeather@0.7.2 --help
+- WordPress with SQLite: https://github.com/skyphusion-labs/pagefeather/blob/v0.7.2/docs/guide/start-here.md
+- One MySQL site, one command (Workers Paid): https://github.com/skyphusion-labs/pagefeather/blob/v0.7.2/docs/guide/start-paid.md
+- MySQL start page (clone path): https://github.com/skyphusion-labs/pagefeather/blob/v0.7.2/docs/guide/start-here-mysql.md
 - Site: https://www.pagefeather.dev/
 - Engine source: https://github.com/skyphusion-labs/pagefeather
 - Marketing theme: https://github.com/skyphusion-labs/pagefeather-dev
@@ -31,11 +32,11 @@
 - Approach A: PHP in a Worker, MySQL through Hyperdrive (Workers Paid; real WooCommerce stores; Azure Database for MySQL recommended)
 - Many sites: Workers for Platforms
 
-## Preview (on main, not in a release; a pagefeather command installs a site; no conformance run yet)
+## Preview (0.7.2; a pagefeather command installs a site; no conformance run yet)
 - Bunny.net Edge Scripting: https://github.com/skyphusion-labs/pagefeather/blob/main/deploy/bunny/README.md
 - Azion Functions: https://github.com/skyphusion-labs/pagefeather/blob/main/deploy/azion/README.md
 
-## Research (on main; the engine runs and is measured; no install path for a real site yet)
+## Research (experimental targets, local Deno requires a checkout)
 - Wasmer Edge (WASIX engine): https://github.com/skyphusion-labs/pagefeather/blob/main/research/wasmer-edge/README.md
 - Gcore FastEdge (standard WASI): https://github.com/skyphusion-labs/pagefeather/blob/main/deploy/fastedge/README.md
 - Local Deno runtime: https://github.com/skyphusion-labs/pagefeather/blob/main/runtime/deno/README.md
