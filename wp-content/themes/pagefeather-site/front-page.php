@@ -13,14 +13,14 @@ $mark = get_template_directory_uri() . '/assets/img/mark.svg';
 		<p class="hero-eyebrow">Skyphusion Labs / open source</p>
 		<h1>WordPress at the edge.<br><em>In your account.</em></h1>
 		<p class="hero-lede">Pagefeather is a multi-edge framework for WordPress and WooCommerce. One engine runs PHP as WebAssembly, and each edge platform gets a thin host layer. Cloudflare Workers is Supported. Bunny.net and Azion are in Preview. Wasmer Edge and Gcore FastEdge are in Research. You keep the tokens, the data, and the bill. There is no hosted funnel and no upsell.</p>
-		<p class="hero-lede"><strong><a href="https://github.com/skyphusion-labs/pagefeather/releases/tag/v0.7.2">Pagefeather 0.7.2</a> is out (pre-alpha, 2026-12-21).</strong> The CLI now reports failed address lookups and incomplete MySQL installs. It checks Cloudflare Pages deployment history before removing storage. Use it for testing. Do not run a live shop on it yet. <a href="/limits/">Read the limits</a>.</p>
+		<p class="hero-lede"><strong><a href="https://github.com/skyphusion-labs/pagefeather/releases/tag/v0.8.0">Pagefeather 0.8.0</a> is out (pre-alpha, 2026-12-26).</strong> It has a new PHP engine. New sites on the default Cloudflare edge now serve their WordPress static files. A failed request on the built-in database undoes more of its changes. Use it for testing. Do not run a live shop on it yet. <a href="/limits/">Read the limits</a>.</p>
 		<div class="hero-actions">
 			<a class="btn btn--primary" href="/get-started/">Get started <span class="btn-arrow" aria-hidden="true">→</span></a>
 			<a class="btn btn--ghost" href="/limits/">Read the limits</a>
 			<a class="btn btn--ghost" href="https://github.com/skyphusion-labs/pagefeather" rel="noopener noreferrer">GitHub</a>
 		</div>
 		<dl class="hero-stats">
-			<div class="stat"><dt>Release</dt><dd>0.7.2</dd></div>
+			<div class="stat"><dt>Release</dt><dd>0.8.0</dd></div>
 			<div class="stat"><dt>License</dt><dd>GPL-2.0</dd></div>
 			<div class="stat"><dt>Price</dt><dd>$0</dd></div>
 			<div class="stat"><dt>Hosted?</dt><dd>No</dd></div>
@@ -30,6 +30,37 @@ $mark = get_template_directory_uri() . '/assets/img/mark.svg';
 </section>
 
 <main id="main" class="shell">
+	<section class="reveal">
+		<div class="section-head">
+			<p class="section-eyebrow">New in 0.8.0</p>
+			<h2>What changed in this release</h2>
+			<p class="section-intro">Do you have a site from 0.7.x? Read <a href="https://github.com/skyphusion-labs/pagefeather/releases/tag/v0.8.0">what to do when you update</a> first. Such a site needs <code class="inline-code">site update</code> with the 0.8.0 package.</p>
+		</div>
+		<div class="card-grid">
+			<article class="card">
+				<div class="card-meta"><span class="pill pill--teal">npm package</span></div>
+				<h3>Static files work</h3>
+				<p>A new <code class="inline-code">site add</code> site on the default Cloudflare edge now serves its CSS, JavaScript and images. <code class="inline-code">site update</code> reads static files back after the upload and exits 1 if that check fails.</p>
+			</article>
+			<article class="card">
+				<div class="card-meta"><span class="pill pill--teal">Engine</span></div>
+				<h3>New default PHP engine</h3>
+				<p>It frees the objects and closes the files that a request leaves open. A request that ends in a fatal error or a timeout can still leave objects in memory.</p>
+			</article>
+			<article class="card">
+				<div class="card-meta"><span class="pill pill--amber">Built-in database</span></div>
+				<h3>Failed requests undo more</h3>
+				<p>If a request has sent nothing outside, a failed write now undoes its database changes. The answer says if something may have stayed. Some cases remain. We tested this locally, not on a hosted site.</p>
+			</article>
+			<article class="card">
+				<div class="card-meta"><span class="pill pill--violet">Preview</span></div>
+				<h3>Management service</h3>
+				<p><code class="inline-code">pagefeather manage</code> runs a service that answers for your sites over HTTP. In 0.8.0 its API cannot update, back up, restore or remove a site. Use the CLI for those.</p>
+			</article>
+		</div>
+		<p style="margin-top:1.25rem;"><a class="card-link" href="https://skyphusion.net/blog/pagefeather-0-8-0/" rel="noopener noreferrer">Read the 0.8.0 post and what comes next <span aria-hidden="true">→</span></a></p>
+	</section>
+
 	<section class="reveal">
 		<div class="section-head">
 			<p class="section-eyebrow">Supported: Cloudflare</p>
@@ -72,7 +103,7 @@ $mark = get_template_directory_uri() . '/assets/img/mark.svg';
 		<div class="section-head">
 			<p class="section-eyebrow">Preview and Research</p>
 			<h2>More edges</h2>
-			<p class="section-intro">In 0.7.2, Bunny.net and Azion are in Preview. Wasmer Edge and Gcore FastEdge are experimental. Use disposable sites for research. Deno runs locally from a checkout only. Cloudflare Workers remains the only supported platform.</p>
+			<p class="section-intro">In 0.8.0, Bunny.net and Azion are in Preview. Wasmer Edge and Gcore FastEdge are experimental. Use disposable sites for research. Deno runs locally from a checkout only. Cloudflare Workers remains the only supported platform.</p>
 		</div>
 		<div class="card-grid">
 			<article class="card">
@@ -92,7 +123,7 @@ $mark = get_template_directory_uri() . '/assets/img/mark.svg';
 				<p>Private WordPress and WooCommerce staging behind a Cloudflare Workers gateway, on SQLite snapshots or Azure MySQL through Hyperdrive. A <code class="inline-code">pagefeather azion</code> command runs the whole lifecycle.</p>
 				<ul>
 					<li>Both backends: admin, publishing, checkout, media, cron and mail passed</li>
-					<li>Backup, restore and rollback worked from a packed npm tarball</li>
+					<li>SQLite backup, restore and rollback worked from a packed npm tarball; MySQL has no backup or restore command</li>
 					<li>SQLite snapshots capped at 1.9&nbsp;MB; a restored cart write returned 503</li>
 				</ul>
 				<a class="card-link" href="https://github.com/skyphusion-labs/pagefeather/blob/main/deploy/azion/README.md" rel="noopener noreferrer">Azion guide and limits <span aria-hidden="true">→</span></a>
@@ -146,14 +177,14 @@ $mark = get_template_directory_uri() . '/assets/img/mark.svg';
 		</blockquote>
 		<div class="card-grid" style="margin-top:1rem;">
 			<article class="card">
-				<div class="card-meta"><span class="pill pill--green">Pass</span></div>
+				<div class="card-meta"><span class="pill pill--green">Measured</span></div>
 				<h3>Approach A conformance</h3>
-				<p>On the 0.5.0 release candidate, Azure MySQL in eastus: WordPress 19 of 22, WooCommerce 193 of 229, and the WooCommerce REST API 214 of 214. Stock WordPress with the same versions: 22 of 22, 224 of 229, 211 of 214. Most WooCommerce failures are slow admin pages (#1078). One run per arm (rc1212, 2026-12-13).</p>
+				<p>For 0.8.0, on Azure MySQL: WordPress 103 of 118, WooCommerce 217 of 229, and the WooCommerce REST API 214 of 214. Stock WordPress passed 118 of 118, 218 of 229 and 211 of 214 in an earlier run (#3133). One run per arm, from a checkout of main and not the published package (round cqjdbq, 2026-12-25).</p>
 			</article>
 			<article class="card">
-				<div class="card-meta"><span class="pill pill--teal">Pass</span></div>
+				<div class="card-meta"><span class="pill pill--teal">Measured</span></div>
 				<h3>Workers for Platforms, kind a</h3>
-				<p>Same run: WordPress 22 of 22, WooCommerce 192 of 229, REST API 214 of 214. A stranger with only the docs installed a kind a site on Azure MySQL. The <code class="inline-code">site import</code> half is not measured (#2511).</p>
+				<p>Same round: WordPress 103 of 118, WooCommerce 216 of 229, REST API 214 of 214. The built-in database also passed 103 of 118 WordPress tests. Its WooCommerce suites were not run in this round.</p>
 			</article>
 		</div>
 		<p style="margin-top:1.25rem;"><a class="card-link" href="/evidence/">Open the evidence page <span aria-hidden="true">→</span></a></p>

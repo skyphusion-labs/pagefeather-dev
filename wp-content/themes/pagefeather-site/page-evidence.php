@@ -11,7 +11,7 @@ $gh = 'https://github.com/skyphusion-labs/pagefeather/blob/main';
 	<div class="page-hero reveal">
 		<p class="hero-eyebrow">Ledger</p>
 		<h1>Evidence, not <em>claims</em></h1>
-		<p class="lede">The <a href="https://github.com/skyphusion-labs/pagefeather/blob/v0.7.2/docs/results/runs/3756-cli-candidate.md">0.7.2 candidate tests</a> cover selected CLI operations. Follow the <a href="https://github.com/skyphusion-labs/pagefeather/issues/3790">full 0.7.2 test round</a> separately. The results below belong to the builds shown.</p>
+		<p class="lede">The <a href="https://github.com/skyphusion-labs/pagefeather/releases/tag/v0.8.0">0.8.0 release notes</a> give the test scores of this release. The runs used a checkout of main, not the published package. The <a href="https://github.com/skyphusion-labs/pagefeather/blob/v0.8.0/docs/results/failures/cqjdbq.md">failing tests</a> are listed by name. The results below belong to the builds shown.</p>
 	</div>
 
 	<section class="reveal">
@@ -35,6 +35,14 @@ $gh = 'https://github.com/skyphusion-labs/pagefeather/blob/main';
 					<tr><th>Claim</th><th>Where</th></tr>
 				</thead>
 				<tbody>
+					<tr>
+						<td><strong>0.8.0, approach A on Azure: wp 103/118, wc 217/229, wc-api 214/214</strong>; WfP kind a 103/118, 216/229, 214/214; WfP built-in database wp 103/118</td>
+						<td>round cqjdbq · c7ee6ba5 · 2026-12-25 · <a href="https://github.com/skyphusion-labs/pagefeather/releases/tag/v0.8.0">release notes</a></td>
+					</tr>
+					<tr>
+						<td><strong>0.8.0, standalone built-in database: wp 103/118</strong>; WooCommerce not run</td>
+						<td>round cqaxnr · fad7a247 · 2026-12-25 · <a href="https://github.com/skyphusion-labs/pagefeather/releases/tag/v0.8.0">release notes</a></td>
+					</tr>
 					<tr>
 						<td><strong>Approach A on Azure: wp 19/22, wc 193/229, wc-api 214/214</strong>; WfP kind a 22/22, 192/229, 214/214; b-dosql 19/22, 171/229, 239/244</td>
 						<td>rc1212 · RC2 5c54b93d · 2026-12-13 · <a href="https://github.com/skyphusion-labs/pagefeather/blob/v0.5.0/docs/results.md#2232-rc2-conformance-on-azure-mysql-paid-window-w5-sprint-rc1212">docs/results.md</a></td>
